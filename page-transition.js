@@ -72,7 +72,7 @@
       const to = enter ? "translateY(0%)" : (i % 2 === 0 ? "translateY(-100%)" : "translateY(100%)");
       if (!col.animate) return Promise.resolve();
       return col.animate([{ transform: from }, { transform: to }], {
-        duration: 700, delay: i * 50, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards"
+        duration: 420, delay: i * 35, easing: "cubic-bezier(.76,0,.24,1)", fill: "forwards"
       }).finished.catch(() => {});
     }));
   }
@@ -111,6 +111,7 @@
     if (routeBusy) return;
     routeBusy = true;
     const token = ++sequence;
+    const loaderStart = performance.now();
     const { stage, cols } = build(false);
     let sent = false;
     const go = () => {
@@ -121,9 +122,10 @@
     };
     animate(cols, true).then(() => {
       if (sent) return;
-      playGlass(stage, token, go);
+      const hold = Math.max(0, 500 - (performance.now() - loaderStart));
+      setTimeout(() => playGlass(stage, token, go), hold);
     });
-    setTimeout(go, 7000);
+    setTimeout(go, 4500);
   }
 
   function arrive() {
@@ -137,6 +139,7 @@
       setTimeout(resumePageMusic, 1800);
       return;
     }
+    const loaderStart = performance.now();
     const { stage, cols } = build(true);
     let done = false;
     const reveal = () => {
@@ -149,8 +152,9 @@
         resumePageMusic();
       });
     };
-    window.addEventListener("load", reveal, { once: true });
-    setTimeout(reveal, 4500);
+    const scheduleReveal = () => setTimeout(reveal, Math.max(0, 500 - (performance.now() - loaderStart)));
+    window.addEventListener("load", scheduleReveal, { once: true });
+    setTimeout(scheduleReveal, 2500);
   }
 
   // Keep the table QR context when returning from ordering or the kitchen panel.
@@ -164,6 +168,14 @@
     let url;
     try { url = new URL(a.href, location.href); } catch { return; }
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    // Back-to-site controls must never be held hostage by an animation timeout: mark the
+    // return for the shell's arrival reveal, then navigate immediately and reliably.
+    if (a.matches(".back-site,.brand-back")) {
+      event.preventDefault();
+      try { sessionStorage.setItem(KEY, "1"); } catch {}
+      location.assign(url.href);
+      return;
+    }
     if (reduced() || !Element.prototype.animate) return;
     if (routeBusy) { event.preventDefault(); return; }
     preparePageMusic();
