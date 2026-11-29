@@ -265,7 +265,7 @@ function html(n){
     page=page.replace("</head>",mobileFix+"</head>");
   }
   page=page.replace("</head>",'<link rel="stylesheet" href="/site-footer.css"></head>');
-  page=page.replace("</body>",'<script src="/site-footer.js"></script><script src="/award-badge.bundle.js"></script></body>');
+  page=page.replace("</body>",'<script src="/site-footer.js"><\/script><script src="/award-badge.bundle.js"><\/script></body>');
   return page;
 }
 var currentPage=null,transitionGeneration=0,transitionLayer=null,glassTransitionCancel=null;
