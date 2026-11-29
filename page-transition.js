@@ -168,6 +168,14 @@
     let url;
     try { url = new URL(a.href, location.href); } catch { return; }
     if (url.origin !== location.origin || url.pathname === location.pathname) return;
+    // Back-to-site controls must never be held hostage by an animation timeout: mark the
+    // return for the shell's arrival reveal, then navigate immediately and reliably.
+    if (a.matches(".back-site,.brand-back")) {
+      event.preventDefault();
+      try { sessionStorage.setItem(KEY, "1"); } catch {}
+      location.assign(url.href);
+      return;
+    }
     if (reduced() || !Element.prototype.animate) return;
     if (routeBusy) { event.preventDefault(); return; }
     preparePageMusic();

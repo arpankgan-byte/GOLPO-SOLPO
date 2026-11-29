@@ -187,6 +187,14 @@ h1{position:relative;margin:18px 0 8px;font:500 clamp(38px,7vw,62px)/1.05 Georgi
   let destination = params.get("next") || "/welcome";
   // Only allow same-site paths to prevent open redirects.
   if (!destination.startsWith("/") || destination.startsWith("//")) destination = "/welcome";
+  // Explicitly mark completion so the welcome shell cannot send guests back into Rules.
+  try {
+    const target = new URL(destination, location.origin);
+    if (target.pathname === "/" || target.pathname === "/welcome" || target.pathname === "/home") {
+      target.searchParams.set("gs-rules-passed", "1");
+      destination = target.pathname + target.search + target.hash;
+    }
+  } catch (_) { destination = "/welcome?gs-rules-passed=1"; }
   const link = document.getElementById("continue-link");
   const note = document.getElementById("flow-note");
   link.href = destination;
