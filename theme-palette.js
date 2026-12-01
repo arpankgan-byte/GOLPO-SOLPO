@@ -1,1 +1,37 @@
-(function(){'use strict';var KEY='gs-palette-mode',root=document.documentElement,mode='day';try{mode=localStorage.getItem(KEY)==='night'?'night':'day'}catch(_){}var link=document.createElement('link');link.rel='stylesheet';link.href='/theme-palette.css';document.head.appendChild(link);function apply(m){mode=m==='night'?'night':'day';root.setAttribute('data-gs-palette',mode);try{localStorage.setItem(KEY,mode)}catch(_){}}apply(mode);window.addEventListener('message',function(e){if(e.data&&e.data.type==='gs-palette-toggle')apply(e.data.mode)});function mount(){if(!document.body||document.getElementById('gs-sky-toggle-frame'))return;var f=document.createElement('iframe');f.id='gs-sky-toggle-frame';f.src='/sky-toggle.html';f.title='Switch between the day palette and night theme';f.setAttribute('scrolling','no');f.style.cssText='position:fixed;right:0;bottom:0;width:190px;height:96px;border:0;background:transparent;z-index:2147483000;overflow:hidden';document.body.appendChild(f)}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount()})();
+(function () {
+  'use strict';
+  var KEY = 'gs-palette-mode';
+  var root = document.documentElement;
+  var mode = 'midnight';
+  try { mode = localStorage.getItem(KEY) === 'classic' ? 'classic' : 'midnight'; } catch (_) {}
+  var css = document.createElement('link');
+  css.rel = 'stylesheet'; css.href = '/theme-palette.css';
+  document.head.appendChild(css);
+  function apply(value) {
+    mode = value === 'midnight' ? 'midnight' : 'classic';
+    if (mode === 'midnight') root.setAttribute('data-gs-palette', 'midnight');
+    else root.removeAttribute('data-gs-palette');
+    try { localStorage.setItem(KEY, mode); } catch (_) {}
+    var b = document.querySelector('.gs-palette-toggle');
+    if (b) {
+      b.setAttribute('aria-pressed', mode === 'midnight' ? 'true' : 'false');
+      b.setAttribute('aria-label', mode === 'midnight' ? 'Switch to the existing color palette' : 'Switch to the midnight color palette');
+      var label = b.querySelector('.gs-palette-toggle-label');
+      if (label) label.textContent = mode === 'midnight' ? 'Midnight palette' : 'Classic palette';
+    }
+  }
+  function install() {
+    if (!document.body || document.querySelector('.gs-palette-toggle')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'gs-palette-toggle';
+    b.setAttribute('aria-pressed', mode === 'midnight' ? 'true' : 'false');
+    b.setAttribute('aria-label', mode === 'midnight' ? 'Switch to the existing color palette' : 'Switch to the midnight color palette');
+    b.innerHTML = '<span class="gs-palette-track" aria-hidden="true"></span><span class="gs-palette-toggle-label"></span>';
+    b.addEventListener('click', function () { apply(mode === 'midnight' ? 'classic' : 'midnight'); });
+    document.body.appendChild(b);
+    apply(mode);
+  }
+  apply(mode);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', install, { once: true }); else install();
+  window.addEventListener('storage', function (e) { if (e.key === KEY) apply(e.newValue); });
+})();
