@@ -1,38 +1,22 @@
-/* Golpo Solpo palette tokens: dark midnight surfaces with gold and lavender brand accents. */
-:root {
-  --gs-brand-gold: #E5C67B;
-  --gs-brand-lavender: #9E9EFF;
-  --gs-palette-midnight: #17152E;
-  --gs-palette-steel: #B8B8CA;
-  --gs-palette-slate: #605E76;
-  --gs-palette-dim: #6E645E;
-  --gs-palette-black: #191D1A;
-  --gs-palette-deep: #0B091F;
-}
-html[data-gs-palette="midnight"] {
-  color-scheme: dark;
-  --bg: #0B091F; --bg2: #17152E; --ink: #B8B8CA; --ink2: #B8B8CA;
-  --mut: #605E76; --line: #605E76; --acc: #E5C67B; --acc2: #9E9EFF;
-  --olive: #9E9EFF; --card: #17152E; --dark: #0B091F; --dark2: #17152E;
-  --dline: #605E76; --dtx: #B8B8CA; --dmut: #6E645E;
-  --gold: #E5C67B; --blue: #9E9EFF; --plum: #17152E;
-  --color-background: #0B091F; --color-foreground: #B8B8CA;
-  --color-muted-foreground: #605E76; --color-primary: #9E9EFF;
-}
-html[data-gs-palette="midnight"] body { background-color: #0B091F !important; color: #B8B8CA !important; }
-html[data-gs-palette="midnight"] :is(header, footer, nav, .card, .panel, .modal, .menu-card, .order-card, .rule-card, .dish-card, .section-card) { background-color: #17152E; color: #B8B8CA; }
-html[data-gs-palette="midnight"] :is(button, a.button, .btn, [role="button"]) { --accent: #E5C67B; }
-html[data-gs-palette="midnight"] :is(h1,h2,h3,h4,.brand,.logo,.price,.accent) { color: #E5C67B; }
-html[data-gs-palette="midnight"] :is(a, .link, .secondary-accent) { color: #9E9EFF; }
-html[data-gs-palette="midnight"] input, html[data-gs-palette="midnight"] textarea, html[data-gs-palette="midnight"] select { background: #17152E; color: #B8B8CA; border-color: #605E76; }
-.gs-palette-toggle { position: fixed; z-index: 2147483000; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); display: inline-flex; align-items: center; gap: 10px; padding: 7px 11px 7px 8px; border: 1px solid rgba(184,184,202,.35); border-radius: 999px; background: #17152E; color: #B8B8CA; box-shadow: 0 5px 24px rgba(0,0,0,.32); font: 600 12px/1 system-ui,sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.gs-palette-toggle:focus-visible { outline: 2px solid #E5C67B; outline-offset: 3px; }
-.gs-palette-track { width: 42px; height: 23px; position: relative; border-radius: 999px; overflow: hidden; background: #9E9EFF; transition: background .45s ease; }
-.gs-palette-track:before,.gs-palette-track:after { content:""; position:absolute; border-radius:50%; transition:all .45s ease; }
-.gs-palette-track:before { width:14px;height:14px;left:4px;top:4px;background:#E5C67B;box-shadow:0 0 7px rgba(229,198,123,.6); }
-.gs-palette-track:after { width:28px;height:9px;right:-4px;bottom:0;background:rgba(255,255,255,.76);box-shadow:-7px -4px 0 -2px rgba(255,255,255,.78); }
-.gs-palette-toggle[aria-pressed="true"] .gs-palette-track { background:#0B091F; }
-.gs-palette-toggle[aria-pressed="true"] .gs-palette-track:before { left:24px;background:#B8B8CA;box-shadow:0 0 8px rgba(184,184,202,.55); }
-.gs-palette-toggle[aria-pressed="true"] .gs-palette-track:after { opacity:0; transform:translateY(10px); }
-.gs-palette-toggle-label { white-space:nowrap; }
-@media (prefers-reduced-motion: reduce) { .gs-palette-track,.gs-palette-track:before,.gs-palette-track:after { transition:none; } }
+/* Golpo Solpo original palette: gold/lavender accents over midnight, steel and slate. */
+:root{--gs-brand-gold:#E5C67B;--gs-brand-lavender:#9E9EFF;--gs-midnight:#17152E;--gs-steel:#B8B8CA;--gs-slate:#605E76;--gs-dim:#6E645E;--gs-black:#191D1A;--gs-deep:#0B091F;}
+html[data-gs-palette="day"]{color-scheme:dark;--bg:#0B091F;--bg2:#17152E;--ink:#B8B8CA;--ink2:#B8B8CA;--mut:#605E76;--line:#605E76;--acc:#E5C67B;--acc2:#9E9EFF;--olive:#9E9EFF;--card:#17152E;--dark:#0B091F;--dark2:#17152E;--dline:#605E76;--dtx:#B8B8CA;--dmut:#6E645E;--gold:#E5C67B;--blue:#9E9EFF;--plum:#17152E;--color-background:#0B091F;--color-foreground:#B8B8CA;--color-muted-foreground:#605E76;--color-primary:#9E9EFF;}
+html[data-gs-palette="day"] body{background-color:#0B091F!important;color:#B8B8CA!important;}
+html[data-gs-palette="day"] :is(header,footer,nav,.header,.navbar,.nav-bar,.topbar,.top-bar,.head-top,.top,.dock,.footer,.dfoot,.df-band){background-color:#17152E!important;color:#B8B8CA!important;}
+html[data-gs-palette="day"] :is(.card,.panel,.modal,.menu-card,.order-card,.rule-card,.dish-card,.section-card,.dish,.cart,.box,.stat,.dsh-card,.dsh-root,.dsh-drawer,.dsh-win,.dsh-strip,.dsh-kit,.menu-item,.food-card){background-color:#17152E!important;color:#B8B8CA!important;}
+html[data-gs-palette="day"] :is(button,a.button,.btn,[role="button"],.qty button,.q-b,.creepy,.dsh-btn,.dsh-tab,.dsh-arrow,.dsh-dw-close){background:#605E76!important;color:#B8B8CA!important;border-color:#605E76!important;}
+html[data-gs-palette="day"] :is(h1,h2,h3,h4,.brand,.logo,.accent,.price,.dsh-item-name,.dsh-t1,.dsh-t2){color:#E5C67B!important;}
+html[data-gs-palette="day"] :is(a,.link,.secondary-accent){color:#9E9EFF;}
+html[data-gs-palette="day"] :is(.offer,.special,.popular,.badge,.discount,.announcement,.highlight,.dsh-badge,.dsh-cat){background:#605E76!important;color:#E5C67B!important;}
+html[data-gs-palette="day"] input,html[data-gs-palette="day"] textarea,html[data-gs-palette="day"] select{background:#17152E;color:#B8B8CA;border-color:#605E76;}
+/* Night is a deeper, lower-glare variant; it keeps the same original gold/lavender identity. */
+html[data-gs-palette="night"]{color-scheme:dark;--bg:#000000;--bg2:#0B091F;--ink:#B8B8CA;--ink2:#B8B8CA;--mut:#605E76;--line:#333044;--acc:#E5C67B;--acc2:#9E9EFF;--olive:#9E9EFF;--card:#0B091F;--dark:#000000;--dark2:#0B091F;--dline:#333044;--dtx:#B8B8CA;--dmut:#605E76;--gold:#E5C67B;--blue:#9E9EFF;--plum:#0B091F;--color-background:#000000;--color-foreground:#B8B8CA;--color-muted-foreground:#605E76;--color-primary:#9E9EFF;}
+html[data-gs-palette="night"] body{background:#000!important;color:#B8B8CA!important;}
+html[data-gs-palette="night"] :is(header,footer,nav,.header,.navbar,.nav-bar,.topbar,.top-bar,.head-top,.top,.dock,.footer,.dfoot,.df-band){background:#0B091F!important;color:#B8B8CA!important;}
+html[data-gs-palette="night"] :is(.card,.panel,.modal,.menu-card,.order-card,.rule-card,.dish-card,.section-card,.dish,.cart,.box,.stat,.dsh-card,.menu-item,.food-card,.dsh-root,.dsh-drawer,.dsh-win,.dsh-strip,.dsh-kit){background:#0B091F!important;color:#B8B8CA!important;}
+html[data-gs-palette="night"] :is(button,a.button,.btn,[role="button"],.qty button,.q-b,.creepy,.dsh-btn,.dsh-tab,.dsh-arrow,.dsh-dw-close){background:#17152E!important;color:#B8B8CA!important;border-color:#605E76!important;}
+html[data-gs-palette="night"] :is(h1,h2,h3,h4,.brand,.logo,.accent,.price,.dsh-item-name,.dsh-t1,.dsh-t2){color:#E5C67B!important;}
+html[data-gs-palette="night"] :is(a,.link,.secondary-accent){color:#9E9EFF;}
+html[data-gs-palette="night"] :is(.offer,.special,.popular,.badge,.discount,.announcement,.highlight,.dsh-badge,.dsh-cat){background:#17152E!important;color:#E5C67B!important;}
+html[data-gs-palette="night"] input,html[data-gs-palette="night"] textarea,html[data-gs-palette="night"] select{background:#0B091F;color:#B8B8CA;border-color:#333044;}
+.gs-palette-toggle{position:fixed;z-index:2147483000;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));padding:7px 11px;border:1px solid rgba(184,184,202,.35);border-radius:999px;background:#17152E;color:#B8B8CA;}
