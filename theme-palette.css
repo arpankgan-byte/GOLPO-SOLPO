@@ -9,6 +9,32 @@
   --gs-palette-black: #191D1A;
   --gs-palette-deep: #0B091F;
 }
+html[data-gs-palette="garden"] {
+  color-scheme: light;
+  --bg: #FBF9CA; --bg2: #F2F098; --ink: #191D1A; --ink2: #191D1A;
+  --mut: #7B9268; --line: #9CB687; --acc: #7B9268; --acc2: #9CB687;
+  --olive: #7B9268; --card: #FBF9CA; --dark: #7B9268; --dark2: #9CB687;
+  --dline: #9CB687; --dtx: #191D1A; --dmut: #7B9268;
+  --gold: #F2F098; --blue: #9CB687; --plum: #7B9268;
+  --color-background: #FBF9CA; --color-foreground: #191D1A;
+  --color-muted-foreground: #7B9268; --color-primary: #7B9268;
+}
+html[data-gs-palette="garden"] body { background-color:#FBF9CA !important; color:#33382F !important; }
+html[data-gs-palette="garden"] :is(header, .header, .navbar, .nav-bar, .topbar, .top-bar, .head-top, .top, .dock) { background-color:#7B9268 !important; color:#fff !important; }
+html[data-gs-palette="garden"] :is(header, .header, .navbar, .nav-bar, .topbar, .top-bar, .head-top, .top, .dock) :is(a,button,.brand,.logo,span) { color:#fff !important; }
+html[data-gs-palette="garden"] :is(header, .header, .navbar, .nav-bar, .topbar, .top-bar, .head-top, .top, .dock) :is([aria-current="page"],.active,.is-active,[aria-selected="true"]) { color:#F2F098 !important; }
+html[data-gs-palette="garden"] :is(footer, .footer, .dfoot, .df-band) { background-color:#7B9268 !important; color:#fff !important; }
+html[data-gs-palette="garden"] :is(footer, .footer, .dfoot, .df-band) :is(a,p,span,strong,small) { color:#fff !important; }
+html[data-gs-palette="garden"] :is(.card, .panel, .modal, .menu-card, .order-card, .rule-card, .dish-card, .section-card, .dish, .cart, .box, .stat, .dsh-card, .menu-item, .food-card) { background-color:#9CB687 !important; color:#33382F !important; }
+html[data-gs-palette="garden"] :is(.dish,.menu-item,.food-card,.dsh-card) :is(h1,h2,h3,h4,.name,.food-name,.dsh-item-name) { color:#263324 !important; }
+html[data-gs-palette="garden"] :is(.price,.dsh-item-price,.total) { color:#7B9268 !important; }
+html[data-gs-palette="garden"] :is(.offer,.special,.popular,.badge,.discount,.announcement,.highlight,.dsh-item-badge) { background-color:#F2F098 !important; color:#263324 !important; }
+html[data-gs-palette="garden"] :is(button, a.button, .btn, [role="button"], .qty button, .q-b, .creepy) { --accent:#7B9268; }
+html[data-gs-palette="garden"] :is(button, a.button, .btn, [role="button"], .qty button, .q-b, .creepy) { background-color:#7B9268 !important; color:#fff !important; border-color:#7B9268 !important; }
+html[data-gs-palette="garden"] :is(h1,h2,h3,h4,.brand,.logo,.accent) { color:#7B9268; }
+html[data-gs-palette="garden"] :is(a, .link, .secondary-accent) { color:#7B9268; }
+html[data-gs-palette="garden"] input, html[data-gs-palette="garden"] textarea, html[data-gs-palette="garden"] select { background:#FBF9CA; color:#191D1A; border-color:#9CB687; }
+html[data-gs-palette="garden"] :is(.gs-dish-orbit-frame) { background:#FBF9CA !important; }
 html[data-gs-palette="midnight"] {
   color-scheme: dark;
   --bg: #0B091F; --bg2: #17152E; --ink: #B8B8CA; --ink2: #B8B8CA;
@@ -36,3 +62,9 @@ html[data-gs-palette="midnight"] input, html[data-gs-palette="midnight"] textare
 .gs-palette-toggle[aria-pressed="true"] .gs-palette-track:after { opacity:0; transform:translateY(10px); }
 .gs-palette-toggle-label { white-space:nowrap; }
 @media (prefers-reduced-motion: reduce) { .gs-palette-track,.gs-palette-track:before,.gs-palette-track:after { transition:none; } }
+
+/* 3D dish carousel palette mapping */
+html[data-gs-palette="garden"] :is(.dsh-root,.dsh-drawer,.dsh-card,.dsh-win,.dsh-strip,.dsh-kit) { background:#9CB687 !important; color:#263324 !important; }
+html[data-gs-palette="garden"] :is(.dsh-item-name,.dsh-t1,.dsh-t2,.dsh-head,.dsh-hd) { color:#263324 !important; }
+html[data-gs-palette="garden"] :is(.dsh-btn,.dsh-tab,.dsh-arrow,.dsh-dw-close) { background:#7B9268 !important; color:#fff !important; border-color:#7B9268 !important; }
+html[data-gs-palette="garden"] :is(.dsh-badge,.dsh-cat,.dsh-like,.dsh-chef) { background:#F2F098 !important; color:#263324 !important; }
