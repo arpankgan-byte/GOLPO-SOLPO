@@ -3,7 +3,7 @@
 html[data-gs-palette="day"]{color-scheme:dark;--bg:#0B091F;--bg2:#17152E;--ink:#B8B8CA;--ink2:#B8B8CA;--mut:#605E76;--line:#605E76;--acc:#E5C67B;--acc2:#9E9EFF;--olive:#9E9EFF;--card:#17152E;--dark:#0B091F;--dark2:#17152E;--dline:#605E76;--dtx:#B8B8CA;--dmut:#6E645E;--gold:#E5C67B;--blue:#9E9EFF;--plum:#17152E;--color-background:#0B091F;--color-foreground:#B8B8CA;--color-muted-foreground:#605E76;--color-primary:#9E9EFF;}
 html[data-gs-palette="day"] body{background-color:#0B091F!important;color:#B8B8CA!important;}
 html[data-gs-palette="day"] :is(header,footer,nav,.header,.navbar,.nav-bar,.topbar,.top-bar,.head-top,.top,.dock,.footer,.dfoot,.df-band){background-color:#17152E!important;color:#B8B8CA!important;}
-html[data-gs-palette="day"] :is(.card,.panel,.modal,.menu-card,.order-card,.rule-card,.dish-card,.section-card,.dish,.cart,.box,.stat,.dsh-card,.dsh-root,.dsh-drawer,.dsh-win,.dsh-strip,.dsh-kit,.menu-item,.food-card){background-color:#17152E!important;color:#B8B8CA!important;}
+html[data-gs-palette="day"] :is(.card,.panel,.modal,.menu-card,.order-card,.rule-card,.dish-card,.section-card,.dish,.cart,.box,.stat,.dsh-card,.menu-item,.food-card){background-color:#17152E!important;color:#B8B8CA!important;}
 html[data-gs-palette="day"] :is(button,a.button,.btn,[role="button"],.qty button,.q-b,.creepy,.dsh-btn,.dsh-tab,.dsh-arrow,.dsh-dw-close){background:#605E76!important;color:#B8B8CA!important;border-color:#605E76!important;}
 html[data-gs-palette="day"] :is(h1,h2,h3,h4,.brand,.logo,.accent,.price,.dsh-item-name,.dsh-t1,.dsh-t2){color:#E5C67B!important;}
 html[data-gs-palette="day"] :is(a,.link,.secondary-accent){color:#9E9EFF;}
