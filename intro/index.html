@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080617">
+<title>Golpo Solpo — Welcome</title>
+<style>
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#080617;overflow:hidden}
+.intro{position:fixed;inset:0;display:grid;place-items:center;background:#080617;color:#fff}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#080617}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,17,.18),rgba(5,4,17,.12) 45%,rgba(5,4,17,.55));pointer-events:none}
+.prompt{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(30px,7vw,72px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:.01em;text-shadow:0 3px 24px #000}
+.controls{position:absolute;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 18px;transition:opacity .3s ease}
+button{min-height:56px;padding:15px 28px;border:1px solid rgba(229,198,123,.9);border-radius:999px;background:rgba(11,9,32,.86);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0009;color:#fff;font:700 15px system-ui,-apple-system,sans-serif;cursor:pointer}
+button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px solid #73b7ff;outline-offset:4px}button:disabled{opacity:.65;cursor:wait}
+.error{position:absolute;left:20px;right:20px;bottom:max(105px,calc(env(safe-area-inset-bottom) + 90px));margin:0;text-align:center;color:#fff;font:600 14px/1.5 system-ui,sans-serif;text-shadow:0 2px 12px #000}
+.intro.is-playing .prompt,.intro.is-playing .controls{opacity:0;pointer-events:none}
+@media(max-width:600px){.controls{bottom:max(22px,env(safe-area-inset-bottom));width:100%}button{width:100%;max-width:440px;min-height:54px}.prompt{font-size:clamp(32px,10vw,52px)}}
+@media(prefers-reduced-motion:reduce){.controls{transition:none}}
+</style>
+</head>
+<body>
+<main class="intro" id="intro" aria-label="Golpo Solpo opening video">
+  <video id="intro-video" playsinline preload="auto" poster="/og-image.jpg" aria-label="Golpo Solpo opening video">
+    <source src="https://www.dropbox.com/scl/fi/4vboxyxfq76yqehncihi5/golpo-solpo-beat-synced-4k-30fps.mp4?rlkey=hxtmutasuzwfb3wsxpwiibdln&amp;raw=1" type="video/mp4">
+  </video>
+  <div class="shade" aria-hidden="true"></div>
+  <p class="prompt" id="prompt">Turn on the music</p>
+  <div class="controls"><button id="play" type="button">♫ Turn on the music &amp; play video</button></div>
+  <p class="error" id="error" role="status" hidden></p>
+</main>
+<script>
+(() => {
+  const video = document.getElementById('intro-video');
+  const intro = document.getElementById('intro');
+  const button = document.getElementById('play');
+  const error = document.getElementById('error');
+  const query = new URLSearchParams(location.search);
+  let next = query.get('next') || '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
+  // Only allow this entry interstitial to continue to the same-site Rules page.
+  if (!next.startsWith('/rules/') || next.startsWith('//')) {
+    next = '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
+  }
+  video.pause();
+  video.muted = false;
+  button.addEventListener('click', async () => {
+    button.disabled = true;
+    error.hidden = true;
+    try {
+      video.currentTime = 0;
+      video.muted = false;
+      await video.play();
+      intro.classList.add('is-playing');
+    } catch (_) {
+      button.disabled = false;
+      error.textContent = 'The video could not start. Check your connection and tap again.';
+      error.hidden = false;
+    }
+  });
+  video.addEventListener('error', () => {
+    button.disabled = false;
+    error.textContent = 'The video could not load. Check your connection and tap to retry.';
+    error.hidden = false;
+  });
+  video.addEventListener('ended', () => location.replace(next), { once: true });
+})();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64b30825a3e56fb',t:'MTc5NjM5MTI3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64b30825a3e56fb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
