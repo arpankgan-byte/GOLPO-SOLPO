@@ -9,7 +9,7 @@
 *{box-sizing:border-box}
 html,body{width:100%;height:100%;margin:0;background:#080617;overflow:hidden}
 .intro{position:fixed;inset:0;display:grid;place-items:center;background:#080617;color:#fff}
-.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#080617}
+.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#080617}.intro.is-mobile video{object-fit:contain;background:#080617}@media(max-width:700px) and (orientation:portrait){.intro video{object-fit:contain;background:#080617}}
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,17,.18),rgba(5,4,17,.12) 45%,rgba(5,4,17,.55));pointer-events:none}
 .prompt{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(30px,7vw,72px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:.01em;text-shadow:0 3px 24px #000}
 .controls{position:absolute;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 18px;transition:opacity .3s ease}
@@ -23,9 +23,7 @@ button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px sol
 </head>
 <body>
 <main class="intro" id="intro" aria-label="Golpo Solpo opening video">
-  <video id="intro-video" playsinline preload="auto" poster="/og-image.jpg" aria-label="Golpo Solpo opening video">
-    <source src="https://www.dropbox.com/scl/fi/4vboxyxfq76yqehncihi5/golpo-solpo-beat-synced-4k-30fps.mp4?rlkey=hxtmutasuzwfb3wsxpwiibdln&amp;raw=1" type="video/mp4">
-  </video>
+  <video id="intro-video" playsinline preload="auto" poster="/og-image.jpg" aria-label="Golpo Solpo opening video"></video>
   <div class="shade" aria-hidden="true"></div>
   <p class="prompt" id="prompt">Turn on the music</p>
   <div class="controls"><button id="play" type="button">♫ Turn on the music &amp; play video</button></div>
@@ -43,6 +41,16 @@ button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px sol
   if (!next.startsWith('/rules/') || next.startsWith('//')) {
     next = '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
   }
+  // Prefer the device's mobile signal; use a compact viewport + touch fallback for browsers without UA hints.
+  const ua = navigator.userAgent || '';
+  const uaMobile = Boolean(navigator.userAgentData && navigator.userAgentData.mobile)
+    || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)
+    || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const touchNarrow = matchMedia('(max-width: 700px) and (pointer: coarse)').matches;
+  const isMobile = uaMobile || touchNarrow;
+  intro.classList.toggle('is-mobile', isMobile);
+  video.src = isMobile ? '/golpo-solpo-intro-mobile.mp4' : '/intro-video.mp4';
+  video.load();
   video.pause();
   video.muted = false;
   button.addEventListener('click', async () => {
@@ -67,6 +75,6 @@ button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px sol
   video.addEventListener('ended', () => location.replace(next), { once: true });
 })();
 </script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a64b30825a3e56fb',t:'MTc5NjM5MTI3NQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a64b30825a3e56fb',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-</body>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b9696df1f0de6',t:'MTc5NjU2MzIyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b9696df1f0de6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
