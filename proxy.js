@@ -18,7 +18,7 @@ function hasValidCookie(request, password) {
 
 module.exports = function proxy(request) {
   const url = new URL(request.url);
-  if (url.pathname === '/access.html' || url.pathname === '/api/site-access') return;
+  if (url.pathname === '/access.html' || url.pathname === '/api/site-access' || url.pathname === '/api/loka-code' || url.pathname === '/api/gmail-oauth-start' || url.pathname === '/api/gmail-oauth-callback') return;
   const password = process.env.SITE_GATE_PASSWORD;
   if (!password) return new Response('Site access is temporarily unavailable.', { status: 503, headers: { 'Cache-Control': 'no-store' } });
   if (hasValidCookie(request, password)) return;
