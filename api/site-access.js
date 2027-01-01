@@ -23,5 +23,10 @@ module.exports=async function handler(req,res){
   let body=req.body;try{if(typeof body==='string')body=JSON.parse(body)}catch(_){body={}}if(!body||typeof body!=='object')body={};
   const lat=Number(body.lat),lon=Number(body.lon);
   if(Number.isFinite(lat)&&Number.isFinite(lon)&&Math.abs(lat)<=90&&Math.abs(lon)<=180&&distanceMeters(lat,lon)<=RADIUS_METERS)return issueCookie(req,res,body,secret);
-  return send(res,403,{ok:false,message:'You’re outside the restaurant area. Location authorization is required.'});
+  if(typeof body.password==='string'){
+    const supplied=Buffer.from(body.password,'utf8'),expected=Buffer.from(secret,'utf8');
+    if(supplied.length===expected.length&&crypto.timingSafeEqual(supplied,expected))return issueCookie(req,res,body,secret);
+    return send(res,401,{ok:false,message:'Incorrect password. Try again.'});
+  }
+  return send(res,403,{ok:false,message:'Outside the restaurant area. Enter the site access password to continue.'});
 };
