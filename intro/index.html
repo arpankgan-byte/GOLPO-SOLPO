@@ -4,44 +4,92 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#080617">
-<title>Golpo Solpo — Welcome</title>
+<meta name="description" content="A Feast for Your Senses. Enter the Golpo Solpo experience.">
+<title>Golpo Solpo — A Feast for Your Senses</title>
 <style>
+:root{color-scheme:dark;--gold:#e5c67b;--ivory:#f7f1e4;--navy:#080617}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;background:#080617;overflow:hidden}
-.intro{position:fixed;inset:0;display:grid;place-items:center;background:#080617;color:#fff}
-.intro video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#080617}.intro.is-mobile video{object-fit:contain;background:#080617}@media(max-width:700px) and (orientation:portrait){.intro video{object-fit:contain;background:#080617}}
-.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,4,17,.18),rgba(5,4,17,.12) 45%,rgba(5,4,17,.55));pointer-events:none}
-.prompt{position:absolute;left:18px;right:18px;top:50%;transform:translateY(-50%);margin:0;text-align:center;font:700 clamp(30px,7vw,72px)/1.08 Georgia,'Times New Roman',serif;letter-spacing:.01em;text-shadow:0 3px 24px #000}
-.controls{position:absolute;left:0;right:0;bottom:max(30px,env(safe-area-inset-bottom));display:flex;justify-content:center;padding:0 18px;transition:opacity .3s ease}
-button{min-height:56px;padding:15px 28px;border:1px solid rgba(229,198,123,.9);border-radius:999px;background:rgba(11,9,32,.86);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0009;color:#fff;font:700 15px system-ui,-apple-system,sans-serif;cursor:pointer}
-button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px solid #73b7ff;outline-offset:4px}button:disabled{opacity:.65;cursor:wait}
-.error{position:absolute;left:20px;right:20px;bottom:max(105px,calc(env(safe-area-inset-bottom) + 90px));margin:0;text-align:center;color:#fff;font:600 14px/1.5 system-ui,sans-serif;text-shadow:0 2px 12px #000}
-.intro.is-playing .prompt,.intro.is-playing .controls{opacity:0;pointer-events:none}
-@media(max-width:600px){.controls{bottom:max(22px,env(safe-area-inset-bottom));width:100%}button{width:100%;max-width:440px;min-height:54px}.prompt{font-size:clamp(32px,10vw,52px)}}
-@media(prefers-reduced-motion:reduce){.controls{transition:none}}
+html,body{width:100%;height:100%;min-height:100%;margin:0;background:var(--navy);overflow:hidden}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ivory)}
+.intro{position:fixed;inset:0;isolation:isolate;display:grid;place-items:center;overflow:hidden;background:var(--navy)}
+.food-bg{position:absolute;inset:-3%;z-index:-3;background:url('/intro-grill-bg.jpg') center 48%/cover no-repeat;transform:scale(1.02);animation:slow-zoom 20s ease-in-out infinite alternate}
+.intro video{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center;background:var(--navy);opacity:0;transition:opacity .8s ease}
+.intro.is-mobile video{object-fit:contain}
+.shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(5,6,17,.65) 0%,rgba(5,6,17,.33) 38%,rgba(5,6,17,.68) 100%),radial-gradient(ellipse at 50% 48%,rgba(5,6,17,.04),rgba(5,6,17,.35) 74%);transition:background .6s ease}
+.intro.is-playing video{opacity:1}
+.intro.is-playing .shade{background:linear-gradient(180deg,rgba(5,6,17,.08),rgba(5,6,17,.04) 45%,rgba(5,6,17,.18))}
+.header{position:absolute;top:max(22px,env(safe-area-inset-top));left:18px;right:18px;display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;transition:opacity .5s,transform .5s}
+.brand-logo{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 3px 18px rgba(229,198,123,.27))}
+.tagline{margin:0;color:var(--gold);font:600 10px/1.2 system-ui,sans-serif;letter-spacing:.29em;text-transform:uppercase}
+.content{width:min(820px,calc(100% - 40px));padding:120px 0 118px;text-align:center;display:flex;align-items:center;flex-direction:column;transition:opacity .45s,transform .55s}
+.eyebrow{margin:0 0 18px;color:var(--gold);font:500 10px/1.4 system-ui,sans-serif;letter-spacing:.24em;text-transform:uppercase}
+h1{max-width:780px;margin:0;color:#fffaf0;font:500 clamp(42px,7.4vw,86px)/.99 Georgia,"Times New Roman",serif;letter-spacing:-.045em;text-wrap:balance;text-shadow:0 4px 34px rgba(0,0,0,.38)}
+.subtitle{max-width:590px;margin:21px auto 30px;color:rgba(255,250,240,.84);font:400 clamp(14px,1.55vw,18px)/1.65 Georgia,"Times New Roman",serif;letter-spacing:.025em;text-wrap:balance}
+.cta{position:relative;min-height:58px;min-width:min(290px,100%);display:inline-flex;align-items:center;justify-content:center;gap:17px;padding:14px 26px;border:1px solid rgba(229,198,123,.92);border-radius:999px;background:linear-gradient(120deg,rgba(17,15,27,.62),rgba(78,56,20,.28));color:#fff9e9;font:600 11px/1 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;box-shadow:0 0 0 1px rgba(229,198,123,.13),0 0 30px rgba(229,198,123,.17),inset 0 1px 0 rgba(255,255,255,.16);backdrop-filter:blur(9px);cursor:pointer;animation:cta-arrive .9s .18s both,soft-glow 3.6s 1.1s ease-in-out infinite;transition:transform .2s ease,background .25s ease,box-shadow .25s ease}
+.cta:hover{transform:translateY(-2px);background:linear-gradient(120deg,rgba(38,31,20,.84),rgba(118,86,33,.37));box-shadow:0 0 0 1px rgba(229,198,123,.22),0 0 38px rgba(229,198,123,.28)}
+.cta:active{transform:translateY(1px) scale(.985)}
+.cta:focus-visible,.audio-toggle:focus-visible{outline:2px solid #f8e3a5;outline-offset:4px}
+.cta:disabled{opacity:.72;cursor:wait}
+.arrow{width:22px;height:22px;display:grid;place-items:center;border:1px solid rgba(229,198,123,.45);border-radius:50%;color:var(--gold);font-size:16px;letter-spacing:0;animation:arrow-nudge 1.4s ease-in-out infinite}
+.discover{margin:25px 0 0;color:rgba(255,250,240,.72);font:500 9px/1.4 system-ui,sans-serif;letter-spacing:.23em;text-transform:uppercase}
+.discover:after{content:"";display:block;width:32px;height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.78}
+.particles{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.particles i{position:absolute;bottom:-10px;width:3px;height:3px;border-radius:50%;background:#f0d58e;box-shadow:0 0 12px 2px rgba(229,198,123,.46);opacity:0;animation:float-up var(--dur,9s) var(--delay,0s) linear infinite}
+.particles i:nth-child(1){left:12%;--dur:9s;--delay:-3s}.particles i:nth-child(2){left:26%;--dur:11s;--delay:-8s;width:2px;height:2px}.particles i:nth-child(3){left:43%;--dur:10s;--delay:-5s}.particles i:nth-child(4){left:62%;--dur:12s;--delay:-2s;width:2px;height:2px}.particles i:nth-child(5){left:78%;--dur:9.5s;--delay:-7s}.particles i:nth-child(6){left:91%;--dur:12s;--delay:-4s;width:2px;height:2px}
+.loading{position:absolute;left:50%;bottom:max(28px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:11px;color:#fff7e4;font:500 10px system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;opacity:0;pointer-events:none;transition:opacity .25s;white-space:nowrap}
+.spinner{width:18px;height:18px;border:1px solid rgba(229,198,123,.28);border-top-color:var(--gold);border-radius:50%;animation:spin .8s linear infinite}
+.error{position:absolute;left:18px;right:18px;bottom:max(20px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#fff1d3;font:500 12px/1.5 system-ui,sans-serif;text-shadow:0 2px 12px #000}
+.audio-toggle{position:absolute;top:max(20px,env(safe-area-inset-top));right:max(18px,env(safe-area-inset-right));z-index:2;min-height:40px;padding:9px 13px;border:1px solid rgba(229,198,123,.58);border-radius:999px;background:rgba(7,7,16,.58);color:#fff6df;font:600 10px system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;backdrop-filter:blur(10px);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s,background .2s}
+.audio-toggle:hover{background:rgba(57,43,20,.78)}
+.intro.is-playing .audio-toggle{opacity:1;pointer-events:auto}
+.intro.is-loading .loading{opacity:1}
+.intro.is-playing .header,.intro.is-playing .content{opacity:0;transform:translateY(12px);pointer-events:none}
+.intro.is-error .content{opacity:1;transform:none;pointer-events:auto}
+.intro.is-error .header{opacity:1;transform:none}
+@keyframes slow-zoom{from{transform:scale(1.02)}to{transform:scale(1.10)}}
+@keyframes cta-arrive{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes soft-glow{0%,100%{box-shadow:0 0 0 1px rgba(229,198,123,.13),0 0 23px rgba(229,198,123,.13),inset 0 1px 0 rgba(255,255,255,.16)}50%{box-shadow:0 0 0 1px rgba(229,198,123,.23),0 0 36px rgba(229,198,123,.27),inset 0 1px 0 rgba(255,255,255,.2)}}
+@keyframes arrow-nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(3px)}}
+@keyframes float-up{0%{transform:translate3d(0,0,0) scale(.7);opacity:0}15%{opacity:.65}80%{opacity:.48}100%{transform:translate3d(18px,-105vh,0) scale(1.2);opacity:0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:600px){.header{top:max(18px,env(safe-area-inset-top));gap:7px}.brand-logo{width:58px;height:58px}.tagline{font-size:9px;letter-spacing:.22em}.content{width:calc(100% - 36px);padding:118px 0 112px}.eyebrow{margin-bottom:13px;font-size:9px}h1{max-width:370px;font-size:clamp(39px,11.4vw,52px);line-height:1.02}.subtitle{max-width:340px;margin:16px auto 23px;font-size:15px;line-height:1.55}.cta{width:min(100%,340px);min-height:56px;padding:13px 19px;gap:13px;font-size:10px;letter-spacing:.16em}.discover{margin-top:19px;font-size:8px}.audio-toggle{top:auto;right:max(14px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));min-height:42px}.loading{bottom:max(24px,env(safe-area-inset-bottom));font-size:9px}.error{bottom:max(18px,env(safe-area-inset-bottom));font-size:11px}}
+@media(max-width:360px){.header{top:max(13px,env(safe-area-inset-top))}.brand-logo{width:48px;height:48px}.content{padding-top:100px;padding-bottom:100px}h1{font-size:39px}.subtitle{font-size:14px;margin:13px auto 18px}.cta{min-height:52px;letter-spacing:.12em}.discover{margin-top:15px}}
+@media(max-height:700px) and (min-width:601px){.header{top:16px}.brand-logo{width:56px;height:56px}.content{padding-top:90px;padding-bottom:76px}.subtitle{margin:14px auto 19px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
-<main class="intro" id="intro" aria-label="Golpo Solpo opening video">
-  <video id="intro-video" playsinline preload="auto" poster="/og-image.jpg" aria-label="Golpo Solpo opening video"></video>
+<main class="intro" id="intro" aria-label="Golpo Solpo welcome">
+  <div class="food-bg" aria-hidden="true"></div>
+  <video id="intro-video" playsinline preload="auto" poster="/og-image.jpg" aria-label="Golpo Solpo cinematic welcome video"></video>
   <div class="shade" aria-hidden="true"></div>
-  <p class="prompt" id="prompt">Turn on the music</p>
-  <div class="controls"><button id="play" type="button">♫ Turn on the music &amp; play video</button></div>
-  <p class="error" id="error" role="status" hidden></p>
+  <div class="particles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="header">
+    <img class="brand-logo" src="/logo-home.webp" alt="Golpo Solpo">
+    <p class="tagline">An experience beyond taste</p>
+  </header>
+  <section class="content" aria-labelledby="welcome-title">
+    <p class="eyebrow">A story served with every meal</p>
+    <h1 id="welcome-title">A Feast for Your Senses.</h1>
+    <p class="subtitle">Every flavour has a story. Every moment deserves to be savoured.</p>
+    <button class="cta" id="play" type="button"><span>Enter the experience</span><span class="arrow" aria-hidden="true">→</span></button>
+    <p class="discover">Discover our story</p>
+    <p class="error" id="error" role="status" hidden></p>
+  </section>
+  <div class="loading" id="loading" aria-live="polite"><span class="spinner" aria-hidden="true"></span><span>Preparing your experience</span></div>
+  <button class="audio-toggle" id="audio-toggle" type="button" aria-label="Mute video audio" aria-pressed="true">♫ Sound on</button>
 </main>
 <script>
 (() => {
   const video = document.getElementById('intro-video');
   const intro = document.getElementById('intro');
   const button = document.getElementById('play');
+  const audioToggle = document.getElementById('audio-toggle');
   const error = document.getElementById('error');
   const query = new URLSearchParams(location.search);
   let next = query.get('next') || '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
-  // Only allow this entry interstitial to continue to the same-site Rules page.
-  if (!next.startsWith('/rules/') || next.startsWith('//')) {
-    next = '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
-  }
-  // Prefer the device's mobile signal; use a compact viewport + touch fallback for browsers without UA hints.
+  if (!next.startsWith('/rules/') || next.startsWith('//')) next = '/rules/?seconds=30&next=%2Fwelcome%3Fgs-rules-passed%3D1';
+
   const ua = navigator.userAgent || '';
   const uaMobile = Boolean(navigator.userAgentData && navigator.userAgentData.mobile)
     || /Android|iPhone|iPad|iPod|Mobile|Windows Phone/i.test(ua)
@@ -53,28 +101,47 @@ button:hover{background:rgba(29,78,216,.86)}button:focus-visible{outline:3px sol
   video.load();
   video.pause();
   video.muted = false;
+
+  const showError = (message) => {
+    intro.classList.remove('is-loading','is-playing');
+    intro.classList.add('is-error');
+    error.textContent = message;
+    error.hidden = false;
+    button.disabled = false;
+  };
+  const updateAudioButton = () => {
+    audioToggle.textContent = video.muted ? '♫ Sound off' : '♫ Sound on';
+    audioToggle.setAttribute('aria-pressed', String(!video.muted));
+    audioToggle.setAttribute('aria-label', video.muted ? 'Turn video audio on' : 'Mute video audio');
+  };
+
   button.addEventListener('click', async () => {
     button.disabled = true;
     error.hidden = true;
+    intro.classList.remove('is-error');
+    intro.classList.add('is-loading');
     try {
       video.currentTime = 0;
       video.muted = false;
       await video.play();
+      intro.classList.remove('is-loading');
       intro.classList.add('is-playing');
+      updateAudioButton();
     } catch (_) {
-      button.disabled = false;
-      error.textContent = 'The video could not start. Check your connection and tap again.';
-      error.hidden = false;
+      showError('The film could not start. Check your connection and try again.');
     }
   });
-  video.addEventListener('error', () => {
-    button.disabled = false;
-    error.textContent = 'The video could not load. Check your connection and tap to retry.';
-    error.hidden = false;
+  audioToggle.addEventListener('click', () => {
+    video.muted = !video.muted;
+    updateAudioButton();
   });
-  video.addEventListener('ended', () => location.replace(next), { once: true });
+  video.addEventListener('error', () => showError('The film could not load. Check your connection and try again.'));
+  video.addEventListener('ended', () => {
+    // Start the 24-hour per-device cooldown only after the visitor watched the full intro.
+    try { localStorage.setItem('gs-intro-seen-at', String(Date.now())); } catch (_) {}
+    location.replace(next);
+  }, { once: true });
 })();
 </script>
-<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a65b9696df1f0de6',t:'MTc5NjU2MzIyOQ=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a65b9696df1f0de6',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</body>
 </html>
